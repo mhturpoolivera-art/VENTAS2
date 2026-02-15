@@ -1,0 +1,134 @@
+/* Platform List Design - Vertical Cards */
+.platforms-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.platform-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.platform-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.platform-card[data-platform="Netflix"]:hover {
+    border-color: #E50914;
+    box-shadow: 0 10px 40px rgba(229, 9, 20, 0.3);
+}
+
+.platform-card[data-platform="YouTube Premium"]:hover {
+    border-color: #FF0000;
+    box-shadow: 0 10px 40px rgba(255, 0, 0, 0.3);
+}
+
+.platform-card[data-platform="Spotify"]:hover {
+    border-color: #1DB954;
+    box-shadow: 0 10px 40px rgba(29, 185, 84, 0.3);
+}
+
+.platform-card[data-platform="Crunchyroll"]:hover {
+    border-color: #f47521;
+    box-shadow: 0 10px 40px rgba(244, 117, 33, 0.3);
+}
+
+.platform-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+}
+
+.platform-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+}
+
+.platform-logo img {
+    max-width: 120px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.platform-card:hover .platform-logo img {
+    transform: scale(1.05);
+}
+
+.platform-description {
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.platform-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 1rem 3rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 400px;
+}
+
+.platform-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.platform-card[data-platform="Netflix"] .platform-btn:hover {
+    background: #E50914;
+    border-color: #E50914;
+}
+
+.platform-card[data-platform="YouTube Premium"] .platform-btn:hover {
+    background: #FF0000;
+    border-color: #FF0000;
+}
+
+.platform-card[data-platform="Spotify"] .platform-btn:hover {
+    background: #1DB954;
+    border-color: #1DB954;
+}
+
+.platform-card[data-platform="Crunchyroll"] .platform-btn:hover {
+    background: #f47521;
+    border-color: #f47521;
+}
+
+@media (max-width: 768px) {
+    .platforms-list {
+        padding: 0 1rem;
+    }
+    
+    .platform-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .platform-logo img {
+        max-width: 100px;
+    }
+    
+    .platform-btn {
+        padding: 0.9rem 2rem;
+        font-size: 0.95rem;
+    }
+}

@@ -1,0 +1,71 @@
+/* Floating Cards - Reemplaza el CSS de floating-icons */
+.floating-cards {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.float-card {
+    position: absolute;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: floatAnimation 6s ease-in-out infinite;
+}
+
+.float-card.card-1 {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #E50914 0%, #B20710 100%);
+    top: 10%;
+    right: 15%;
+    animation-delay: 0s;
+}
+
+.float-card.card-2 {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #1DB954 0%, #1ed760 100%);
+    top: 50%;
+    right: 5%;
+    animation-delay: 1.5s;
+}
+
+.float-card.card-3 {
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(135deg, #FF0000 0%, #cc0000 100%);
+    top: 30%;
+    right: 35%;
+    animation-delay: 3s;
+}
+
+.float-card.card-4 {
+    width: 110px;
+    height: 110px;
+    background: linear-gradient(135deg, #f47521 0%, #ff8c42 100%);
+    bottom: 15%;
+    right: 20%;
+    animation-delay: 4.5s;
+}
+
+@keyframes floatAnimation {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(-5deg);
+    }
+    75% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+@media (max-width: 968px) {
+    .float-card {
+        display: none;
+    }
+}

@@ -1,0 +1,2 @@
+# Esta carpeta contiene la base de datos SQLite
+# El archivo mgh.db se creará automáticamente al iniciar el servidor

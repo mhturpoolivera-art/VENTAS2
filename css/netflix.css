@@ -1,0 +1,290 @@
+/* Netflix Plans Modal */
+.netflix-plans-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    z-index: 10000;
+    overflow-y: auto;
+    opacity: 0;
+}
+
+.netflix-plans-modal.show {
+    display: block;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.netflix-plans-container {
+    min-height: 100vh;
+}
+
+.netflix-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.netflix-step {
+    font-size: 0.8rem;
+    color: #333;
+    margin-bottom: 0.4rem;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.netflix-title {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.netflix-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    max-width: 750px;
+    margin: 0 auto 1.5rem;
+}
+
+.netflix-plan-card {
+    border: 2px solid #e6e6e6;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    position: relative;
+    transition: all 0.3s;
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+}
+
+.netflix-plans-modal.show .netflix-plan-card:nth-child(1) {
+    animation: cardAppear 0.6s ease-out 0.5s forwards;
+}
+
+.netflix-plans-modal.show .netflix-plan-card:nth-child(2) {
+    animation: cardAppear 0.6s ease-out 0.6s forwards;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.netflix-plan-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+.netflix-plan-card.popular {
+    border-color: #e50914;
+}
+
+.netflix-popular-badge {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    background: #e50914;
+    color: white;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 0 8px 0 8px;
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.netflix-plan-header {
+    padding: 1.2rem;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.netflix-plan-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s;
+}
+
+.netflix-plan-card:hover .netflix-plan-header::before {
+    left: 100%;
+}
+
+.netflix-plan-header.basic {
+    background: linear-gradient(135deg, #5a67d8 0%, #7c3aed 50%, #db2777 100%);
+}
+
+.netflix-plan-header.standard {
+    background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+}
+
+.netflix-plan-header.premium {
+    background: linear-gradient(135deg, #db2777 0%, #e50914 100%);
+}
+
+.netflix-plan-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.netflix-plan-header .resolution {
+    font-size: 0.85rem;
+    opacity: 0.95;
+}
+
+.netflix-plan-body {
+    padding: 1.2rem;
+}
+
+.price-label {
+    font-size: 0.75rem;
+    color: #737373;
+    margin-bottom: 0.2rem;
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 1.2rem;
+}
+
+.plan-feature {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e6e6e6;
+    transition: background 0.3s;
+}
+
+.plan-feature:hover {
+    background: rgba(229, 9, 20, 0.02);
+}
+
+.plan-feature:last-child {
+    border-bottom: none;
+}
+
+.feature-label {
+    font-size: 0.75rem;
+    color: #737373;
+    margin-bottom: 0.2rem;
+}
+
+.feature-value {
+    font-size: 0.85rem;
+    color: #000;
+    font-weight: 500;
+}
+
+.netflix-plan-btn {
+    width: 100%;
+    padding: 1rem;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s;
+}
+
+.netflix-plan-btn:hover {
+    background: #f40612;
+    transform: scale(1.02);
+}
+
+.netflix-plan-btn:active {
+    transform: scale(0.98);
+}
+
+.netflix-btn-next {
+    width: 100%;
+    max-width: 400px;
+    padding: 1.2rem;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: block;
+    margin: 2rem auto 0;
+    transition: all 0.3s;
+    animation: fadeInUp 0.8s ease-out 1s both;
+}
+
+.netflix-btn-next:hover {
+    background: #f40612;
+    transform: scale(1.02);
+}
+
+.netflix-btn-next:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 968px) {
+    .netflix-plans-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .netflix-content {
+        padding: 1.5rem 1rem;
+    }
+    
+    .netflix-title {
+        font-size: 1.3rem;
+    }
+    
+    .netflix-plan-card {
+        margin-bottom: 1rem;
+    }
+}

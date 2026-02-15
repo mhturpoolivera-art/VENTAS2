@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGH - Panel de Administración</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <h1>🎬 MGH Admin</h1>
+            <p>Panel de Administración</p>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Usuario" required>
+                <input type="password" id="password" placeholder="Contraseña" required>
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+            <div id="login-error" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard" style="display: none;">
+        <nav class="navbar">
+            <div class="nav-brand">🎬 MGH Admin</div>
+            <div class="nav-user">
+                <span id="user-name"></span>
+                <button id="logout-btn" class="btn-logout">Cerrar Sesión</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3 id="total-orders">0</h3>
+                        <p>Total Pedidos</p>
+                    </div>
+                </div>
+                <div class="stat-card pending">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-info">
+                        <h3 id="pending-orders">0</h3>
+                        <p>Pendientes</p>
+                    </div>
+                </div>
+                <div class="stat-card completed">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3 id="completed-orders">0</h3>
+                        <p>Completados</p>
+                    </div>
+                </div>
+                <div class="stat-card revenue">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3 id="total-revenue">S/ 0</h3>
+                        <p>Ingresos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <select id="filter-status">
+                    <option value="">Todos los estados</option>
+                    <option value="pending">Pendientes</option>
+                    <option value="completed">Completados</option>
+                    <option value="cancelled">Cancelados</option>
+                </select>
+                <select id="filter-platform">
+                    <option value="">Todas las plataformas</option>
+                    <option value="Netflix">Netflix</option>
+                    <option value="Spotify">Spotify</option>
+                    <option value="YouTube Premium">YouTube Premium</option>
+                    <option value="Crunchyroll">Crunchyroll</option>
+                </select>
+                <button id="refresh-btn" class="btn-refresh">🔄 Actualizar</button>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="table-container">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Plataforma</th>
+                            <th>Plan</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                            <th>Pago</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-tbody">
+                        <tr>
+                            <td colspan="9" class="loading">Cargando pedidos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para editar pedido -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Editar Pedido</h2>
+            <form id="edit-form">
+                <input type="hidden" id="edit-order-id">
+                <div class="form-group">
+                    <label>Código:</label>
+                    <input type="text" id="edit-code" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Estado:</label>
+                    <select id="edit-status">
+                        <option value="pending">Pendiente</option>
+                        <option value="completed">Completado</option>
+                        <option value="cancelled">Cancelado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Credenciales (opcional):</label>
+                    <textarea id="edit-credentials" rows="3" placeholder="Email: ejemplo@mail.com&#10;Contraseña: 123456"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Notas (opcional):</label>
+                    <textarea id="edit-notes" rows="2" placeholder="Notas adicionales"></textarea>
+                </div>
+                <button type="submit" class="btn-save">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
